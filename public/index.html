@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learnwise — AI Learning Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Public Header (shown on public views) -->
+    <header id="public-header" class="public-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo" data-nav="home" aria-label="Learnwise Home">
+          <span class="brand-mark" aria-hidden="true">LW</span>
+          <span class="brand-name">Learnwise</span>
+        </a>
+
+        <nav class="public-nav" aria-label="Primary Navigation">
+          <a href="#qa-windows" class="nav-link" data-scroll="qa-windows">Question &amp; Answer</a>
+          <a href="#how-it-works" class="nav-link" data-scroll="how-it-works">How It Works</a>
+          <a href="#levels-preview" class="nav-link" data-scroll="levels-preview">Learning Levels</a>
+          <a href="#featured-courses" class="nav-link" data-scroll="featured-courses">Courses</a>
+          <a href="#math-solver" class="nav-link" data-scroll="math-solver">Math Solver</a>
+        </nav>
+
+        <div class="header-actions" id="public-header-actions">
+          <button type="button" class="btn btn-ghost" data-open-auth="login">Log In</button>
+          <button type="button" class="btn btn-primary" data-open-auth="signup">Start Learning</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Authenticated App Shell -->
+    <div id="app-shell" class="app-shell hidden">
+      <aside id="app-sidebar" class="sidebar" aria-label="Dashboard Navigation">
+        <div class="sidebar-top">
+          <a href="#dashboard" class="brand-logo brand-logo-light" data-view="dashboard">
+            <span class="brand-mark" aria-hidden="true">LW</span>
+            <span class="brand-name">Learnwise</span>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close-btn"
+            class="icon-btn mobile-only"
+            aria-label="Close navigation menu"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="sidebar-user-card" id="sidebar-user-card">
+          <div class="sidebar-user-name" id="sidebar-user-name">Learner</div>
+          <div class="sidebar-user-meta">
+            <span class="pill pill-gold" id="sidebar-level-badge">Beginner</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-link active" data-view="dashboard">
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="catalog">
+            <span>Courses &amp; Lessons</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="workspace">
+            <span>AI Learning Studio</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="qa">
+            <span>Question &amp; Answer</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="math">
+            <span>Math Problem Solver</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="progress">
+            <span>Progress &amp; History</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="diagnostic">
+            <span>Level Diagnostic</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="preferences">
+            <span>Learning Preferences</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-link" data-view="landing">
+            <span>Public Home</span>
+          </button>
+          <button type="button" id="logout-btn" class="sidebar-link sidebar-logout">
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="app-main-wrap">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="sidebar-open-btn"
+              class="btn btn-outline btn-sm mobile-only"
+              aria-label="Open navigation menu"
+            >
+              Menu
+            </button>
+            <h1 id="app-page-title" class="topbar-title">Dashboard</h1>
+          </div>
+          <div class="topbar-right">
+            <span class="topbar-style-pill" id="topbar-style-pill">Style: Step-by-step</span>
+            <button type="button" class="btn btn-primary btn-sm" id="topbar-quick-binary-btn">
+              Practice Binary Search
+            </button>
+          </div>
+        </header>
+
+        <main id="app-views" class="app-views" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Public Landing View -->
+    <main id="main-content" class="landing-main">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow-pill">Socratic AI Tutor &middot; Adaptive CS Platform</span>
+            <h1 class="hero-title">Understand every programming concept — instead of copying the answer.</h1>
+            <p class="hero-subtitle">
+              Learnwise guides your reasoning step by step with Google Gemini AI, interactive visualizations,
+              calibrated hints, and verified progress tracking across Beginner, Intermediate, and Advanced levels.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" id="hero-start-btn">Start Learning Free</button>
+              <button type="button" class="btn btn-gold btn-lg" id="hero-binary-btn">
+                Try Binary Search Lesson
+              </button>
+            </div>
+            <ul class="hero-highlights">
+              <li>Guided hints &amp; reasoning checks before solutions</li>
+              <li>Adapts to your level, language, and explanation style</li>
+              <li>Real persistent mastery saved in PostgreSQL</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual-card" id="binary-preview">
+            <div class="card-dark-header">
+              <div>
+                <span class="badge-gold">Live Interactive Preview</span>
+                <h2 class="preview-title">Binary Search: Find Target <code>31</code></h2>
+              </div>
+              <span class="preview-step-tag" id="preview-step-status">Step 1 of 3</span>
+            </div>
+
+            <p class="preview-desc">
+              Sorted array of 9 numbers. Step through how Binary Search halves the search space instead of scanning all 9 items.
+            </p>
+
+            <div id="landing-array-visualizer" class="array-visualizer array-visualizer-dark" aria-label="Binary Search array visualization"></div>
+
+            <div class="preview-readout" id="landing-visualizer-readout">
+              Initial range: <strong>low = 0</strong>, <strong>high = 8</strong>. Click "Next Step" to compute <code>mid</code>.
+            </div>
+
+            <div class="preview-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="landing-viz-step-btn">Next Step</button>
+              <button type="button" class="btn btn-outline-light btn-sm" id="landing-viz-reset-btn">Reset</button>
+              <button type="button" class="btn btn-gold btn-sm" id="landing-viz-open-tutor-btn">
+                Solve with AI Tutor
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question Window & Answer Window -->
+      <section id="qa-windows" class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Ask &amp; Fix Studio</span>
+            <h2 class="section-title">Question Window &amp; Answer Window</h2>
+            <p class="section-subtitle">
+              Ask any problem, solve math equations, or paste broken code in Python, JavaScript, Java, C++, or C — get the corrected code, exact answer, and clear explanation.
+            </p>
+          </div>
+          <div id="landing-qa-windows-mount"></div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">How Learnwise Works</span>
+            <h2 class="section-title">Designed to build real problem-solving skill</h2>
+            <p class="section-subtitle">
+              Every session pairs deterministic concept verification with an AI tutor tuned to your pace.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="step-num">01</div>
+              <h3>Pick Your Level &amp; Style</h3>
+              <p>
+                Choose Beginner, Intermediate, or Advanced — or take a quick 5-question diagnostic. Select how you learn best:
+                analogies, step-by-step, code examples, visual traces, or practice-first.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <div class="step-num">02</div>
+              <h3>Think Out Loud, Not Guess</h3>
+              <p>
+                Explain your midpoint, loop boundary, or code trace. Learnwise verifies key logic deterministically and asks
+                targeted follow-up questions instead of dumping the final answer.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <div class="step-num">03</div>
+              <h3>Track Honest Mastery</h3>
+              <p>
+                Receive structured session summaries, pinpoint recurring misconceptions, earn topic mastery across multiple
+                verified attempts, and get adaptive next-lesson recommendations.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Learning Levels Preview -->
+      <section id="levels-preview" class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Adaptive Difficulty</span>
+            <h2 class="section-title">Three levels built for every stage of your journey</h2>
+          </div>
+          <div class="grid-3">
+            <article class="card level-card">
+              <span class="pill pill-blue">Level 1</span>
+              <h3>Beginner</h3>
+              <p class="level-lead">Zero prior coding experience required.</p>
+              <ul class="check-list">
+                <li>Everyday analogies &amp; plain terminology</li>
+                <li>One concept at a time with worked examples</li>
+                <li>Guided hints before revealing solutions</li>
+              </ul>
+            </article>
+            <article class="card level-card level-card-featured">
+              <span class="pill pill-gold">Level 2</span>
+              <h3>Intermediate</h3>
+              <p class="level-lead">Comfortable with basics, ready for real logic.</p>
+              <ul class="check-list">
+                <li>Multi-step algorithm &amp; boundary tracing</li>
+                <li>Debugging off-by-one &amp; state errors</li>
+                <li>Prompts you to justify why code works</li>
+              </ul>
+            </article>
+            <article class="card level-card">
+              <span class="pill pill-navy">Level 3</span>
+              <h3>Advanced</h3>
+              <p class="level-lead">Interview prep, complexity &amp; optimization.</p>
+              <ul class="check-list">
+                <li>Time &amp; space complexity (Big-O) rigor</li>
+                <li>Integer overflow, invariants &amp; edge cases</li>
+                <li>Alternative approaches &amp; technical critique</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Courses -->
+      <section id="featured-courses" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Curriculum Catalog</span>
+            <h2 class="section-title">Courses &amp; Available Lessons</h2>
+            <p class="section-subtitle">
+              Start immediately with seeded interactive lessons. Upcoming tracks are clearly labeled so you always know what is ready.
+            </p>
+          </div>
+          <div id="public-courses-grid" class="grid-2">
+            <div class="card skeleton-card">Loading published courses...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Math Solver -->
+      <section id="math-solver" class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Step-by-Step Math Companion</span>
+            <h2 class="section-title">Solve simple math problems &amp; verify your answer</h2>
+            <p class="section-subtitle">
+              Try arithmetic, order of operations, percentages, averages, square roots, or linear algebra equations — get the exact right answer and clear step-by-step working.
+            </p>
+          </div>
+          <div id="landing-math-solver-mount"></div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="section section-dark">
+        <div class="container cta-banner">
+          <div>
+            <h2>Ready to build lasting intuition?</h2>
+            <p>
+              Create a free account to save your sessions, unlock the interactive AI Learning Studio, and track mastery across topics.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-gold btn-lg" data-open-auth="signup">Create Free Account</button>
+            <button type="button" class="btn btn-outline-light btn-lg" data-open-auth="login">I Already Have an Account</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="public-footer">
+        <div class="container footer-inner">
+          <div>
+            <strong>Learnwise</strong> &mdash; AI Learning Companion
+          </div>
+          <div class="footer-note">
+            Built with Node.js, Express, Supabase PostgreSQL, and Google Gemini.
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="auth-modal-title">Sign in to Learnwise</h2>
+            <p class="modal-subtitle" id="auth-modal-subtitle">Save your progress, hints, and adaptive summaries.</p>
+          </div>
+          <button type="button" id="auth-modal-close" class="icon-btn" aria-label="Close authentication dialog">&times;</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">Log In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup" role="tab">Sign Up</button>
+          <button type="button" class="auth-tab" data-auth-tab="reset" role="tab">Reset Password</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+        <form id="auth-form" class="form-stack">
+          <div class="form-group hidden" id="auth-name-group">
+            <label for="auth-display-name">Display Name</label>
+            <input id="auth-display-name" name="display_name" type="text" maxlength="80" placeholder="e.g., Alex Rivera" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input id="auth-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group" id="auth-password-group">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              minlength="8"
+              autocomplete="current-password"
+              placeholder="Minimum 8 characters"
+            />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">Log In</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
