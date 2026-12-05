@@ -654,6 +654,15 @@ describe('Learnwise API Security, Session Limits & Persistence Flow', () => {
     assert.ok(codeBody.fixed_code.includes('==='));
   });
 
+  it('exports working Vercel serverless Express handler from api/index.js', async () => {
+    const { default: serverlessApp } = await import('../api/index.js');
+    assert.equal(typeof serverlessApp, 'function');
+    const res = await dispatchRequest(serverlessApp, { url: '/api/health' });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+  });
+
   it('contains no server secrets in public browser files', async () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     for (const file of ['index.html', 'app.js', 'style.css']) {

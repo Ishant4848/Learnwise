@@ -2,12 +2,17 @@ import rateLimit from 'express-rate-limit';
 
 export function createRateLimiters({ disabled = false } = {}) {
   const skip = () => disabled;
+  const validate = { xForwardedForHeader: false };
+  const keyGenerator = (req) =>
+    req.ip || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'client';
 
   const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 300,
     standardHeaders: true,
     legacyHeaders: false,
+    validate,
+    keyGenerator,
     skip,
     message: {
       error: {
@@ -22,6 +27,8 @@ export function createRateLimiters({ disabled = false } = {}) {
     max: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    validate,
+    keyGenerator,
     skip,
     message: {
       error: {
@@ -36,6 +43,8 @@ export function createRateLimiters({ disabled = false } = {}) {
     max: 40,
     standardHeaders: true,
     legacyHeaders: false,
+    validate,
+    keyGenerator,
     skip,
     message: {
       error: {

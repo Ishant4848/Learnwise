@@ -62,6 +62,16 @@ export function createApp(overrides = {}) {
     .map((o) => o.trim())
     .filter(Boolean);
 
+  for (const vercelHost of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]) {
+    if (vercelHost) {
+      allowedOrigins.push(`https://${vercelHost}`);
+    }
+  }
+
   app.use(
     cors({
       origin(origin, callback) {
